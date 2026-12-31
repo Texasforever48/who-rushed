@@ -4,6 +4,8 @@
 
 ## 直接试玩
 
+[打开网页版，开始打鼓](https://texasforever48.github.io/who-rushed/)
+
 下载并解压整个仓库，用支持 WebGL 2 和 Web Audio 的浏览器打开 `dist/index.html`。点“开始打鼓”解锁音频。这个文件已经包含渲染器、模型和合成音频逻辑，离线也能玩。
 
 - 点击屏幕左右两侧、按空格或交替按 F 和 J 击鼓。按 Esc 或 P 暂停，R 重新开始。
@@ -20,7 +22,7 @@ npm test
 npm run build
 ```
 
-构建结果在 `dist/index.html`。修改源文件后重新构建并刷新即可。发布静态网页时只需托管 `dist/`。
+构建结果在 `dist/index.html`。修改源文件后重新构建并刷新即可。GitHub Pages 从 `main` 分支的根目录发布。更新游戏时，请将重新构建的 `dist/index.html` 一起提交。
 
 | 文件 | 用途 |
 | --- | --- |
