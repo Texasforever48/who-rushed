@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "three": "^0.180.0"
+  },
+  "name": "who-rushed",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node checks.mjs"
+  }
+}

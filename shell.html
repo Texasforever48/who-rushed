@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>谁抢拍了？ · Take 90</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#170e11;color:#fff9e8;font-family:system-ui,"PingFang SC",sans-serif;overflow:hidden}
+canvas,main{position:fixed;inset:0;width:100%;height:100%}
+main{pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 51%,#14030950)}
+nav,header{position:absolute;top:max(20px,env(safe-area-inset-top));display:flex;align-items:center;gap:9px}
+nav{right:4vw}header{left:4vw;font:bold 14px monospace;background:#160f12b8;border-radius:30px;padding:10px 16px;gap:12px;letter-spacing:1px}
+i{display:block;width:10px;height:10px;background:#ff683b;border-radius:100%;box-shadow:0 0 12px #ff562ebb}
+button{pointer-events:auto;cursor:pointer;border:none;background:#100a0dac;color:inherit;border-radius:32px;font:600 16px system-ui;padding:12px 26px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+nav button{padding:0;width:42px;height:42px}button:hover{background:#483a30}button:active{transform:scale(.96)}
+svg{width:21px;height:21px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+section{position:absolute;bottom:0;text-align:center;width:100%;padding:13vh 0 max(4.7vh,env(safe-area-inset-bottom));background:linear-gradient(transparent,#10080965 29%,#100809e5)}
+h1{margin:0 0 2.5vh;font:1000 italic clamp(36px,min(8vh,9vw),105px)/1.1 system-ui;letter-spacing:-.05em;text-shadow:1px 3px 18px #210801aa;transform:skewX(-7deg)}
+h1 span{color:#ff6537}
+#primary{background:#ff6335;color:#180e0b;margin-right:8px}
+#hint,aside{font-size:14px;letter-spacing:.05em;margin:2.2vh 0 0;text-shadow:0 1px 4px #000}
+aside{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);background:#191216ce;padding:10px 18px;border-radius:50px;white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-height:500px){section{padding:6vh 0 3vh}h1{font-size:30px;margin-bottom:10px}section button{font-size:14px;padding:8px 18px}nav,header{top:10px}#hint{margin:8px 0 0}}
+#pulse{position:absolute;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:6px 9px 6px 13px;background:#140c10dc;border:1px solid #ffecc931;box-shadow:0 3px 14px #0b03043a;border-radius:40px}
+#pulse b{display:grid;place-items:center;position:relative;width:32px;height:32px;border-radius:100%;color:#f4e3ceaa;font:600 16px system-ui;background:#fff7e713}
+#pulse b:first-child{border:1px solid #ff835d;color:#ff906c}
+#pulse b.on{background:#fff4d8;color:#1c1010;transform:scale(var(--beatScale,1))}
+#pulse b.on:first-child{background:#ff7146;color:#190d0a}
+#metro{width:42px;height:42px;margin-left:1px;padding:0;background:transparent;border-left:1px solid #ffeed533;border-radius:0;color:#ff986e}
+#metro[aria-pressed=false]{color:#e3ddd5}
+#metro[aria-pressed=true] .slash{display:none}
+aside{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 68px);font-size:14px}
+@media(max-height:480px){#pulse{bottom:6px;padding-block:1px}aside{bottom:58px;padding:6px 15px}}
+#duration{font:500 14px monospace;color:#ffdbba;padding-left:10px;border-left:1px solid #ffffff42;letter-spacing:0}
+#finish{padding:6px 12px;font-size:14px;background:#ff7549;color:#22130d;margin:-6px -9px -6px 0}
+@media(max-width:430px){header{padding:10px;gap:7px;font-size:12px;letter-spacing:0}nav{gap:5px}nav button{width:36px;height:36px}#finish{margin-right:-5px;padding:5px 9px}}
+@media(max-width:338px){header{left:7px}nav{right:7px}#light{display:none}section button{padding-inline:14px}}
+</style>
+<canvas id="view"></canvas><main>
+<header><i id="light"></i><b id="tempo">90 BPM</b><time hidden id="duration">00:00</time><button hidden id="finish">收尾</button></header>
+<nav><button id="mute" aria-label="声音"></button><button id="restart" aria-label="重来"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="pause" hidden aria-label="暂停"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button></nav>
+<section id="menu"><h1 id="title">谁抢拍了<span>？</span></h1><button id="primary">开始打鼓</button><button id="demo">▷　12 秒演示</button><div id="hint"></div></section>
+<button id="unlock" style="position:absolute;top:18%;left:50%;transform:translateX(-50%)" hidden>点按恢复声音</button><div id="pulse" hidden role="group" aria-label="乐队四拍"><b>1</b><b>2</b><b>3</b><b>4</b><button id="metro" aria-label="节拍器" title="节拍器开关" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 20 9 4h5l5 16ZM7 15h10M12 15l7-12M15 7l4 2"/><path class="slash" d="M2 2l20 20"/></svg></button></div>
+<aside hidden id="note"></aside></main><script>/*GAME*/</script></html>
