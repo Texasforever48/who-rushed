@@ -5,6 +5,7 @@
   },
   "name": "who-rushed",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "build": "node build.cjs",
     "test": "node checks.mjs"
