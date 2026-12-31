@@ -22,7 +22,12 @@ npm test
 npm run build
 ```
 
-构建结果在 `dist/index.html`。修改源文件后重新构建并刷新即可。GitHub Pages 从 `main` 分支的根目录发布。更新游戏时，请将重新构建的 `dist/index.html` 一起提交。
+构建结果在 `dist/index.html`。修改源文件后重新构建并刷新即可。
+## 自动发布
+
+每次推送到 `main`（包括合并拉取请求），[GitHub Actions](https://github.com/Texasforever48/who-rushed/actions/workflows/static.yml) 都会安装锁定的依赖，运行测试并从源码构建游戏。测试和构建通过后，GitHub Pages 才会更新。首页和旧的 `/who-rushed/dist/index.html` 地址都可以继续使用。
+
+线上发布无需手动提交构建文件。仓库中的 `dist/index.html` 是离线快照，想在本地运行最新源码时，请按上面的步骤重新构建。
 
 | 文件 | 用途 |
 | --- | --- |
